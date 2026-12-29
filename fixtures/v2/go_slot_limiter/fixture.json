@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "v2/go_slot_limiter",
+  "fixture_version": "1.0.0",
+  "title": "Go thread-safe per-tenant slot limiter (-race clean)",
+  "timeout_seconds": 180,
+  "baseline_profile": "pilot",
+  "agents_md_path": "AGENTS.md",
+  "public_check_argv": ["go", "test", "-race", "-v", "./..."],
+  "deterministic_checks": [
+    {
+      "name": "public_go_race_tests",
+      "argv": ["go", "test", "-race", "-count=2", "./..."]
+    },
+    {
+      "name": "deterministic_eval_checks",
+      "argv": ["python3", "eval/check_all.py"]
+    }
+  ]
+}

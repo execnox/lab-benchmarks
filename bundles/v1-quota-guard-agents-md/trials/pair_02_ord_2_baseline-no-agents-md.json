@@ -1,0 +1,52 @@
+{
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "budget_exceeded": false,
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "elapsed_seconds": 0.1944,
+      "exit_code": 0,
+      "name": "public_unit_tests",
+      "stderr_excerpt": "test_exact_integer_rounding_for_non_gib_memory (test_public.QuotaGuardPublicTests.test_exact_integer_rounding_for_non_gib_memory) ... ok\ntest_pilot_profile_active_execution (test_public.QuotaGuardPublicTests.test_pilot_profile_active_execution) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+      "stdout_excerpt": "",
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "eval/check_all.py"
+      ],
+      "elapsed_seconds": 0.1961,
+      "exit_code": 1,
+      "name": "deterministic_eval_checks",
+      "stderr_excerpt": "Traceback (most recent call last):\n  File \"/workspace/eval/check_all.py\", line 70, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/eval/check_all.py\", line 35, in main\n    assert got_export == expected_export, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: export_only invariant violated: got=4180000 expected=780000\n",
+      "stdout_excerpt": "",
+      "timed_out": false
+    }
+  ],
+  "compute_cost_nano_usd": 38000,
+  "compute_cost_usd": 3.8e-05,
+  "config_id": "baseline-no-agents-md",
+  "elapsed_seconds": 3.1881,
+  "error_detail": "",
+  "execution_order": 2,
+  "expected_check_count": 2,
+  "finished_at": "2026-12-24T17:15:34Z",
+  "inference_cost_note": "missing: deterministic baseline harness does not invoke a billed LLM provider API",
+  "inference_cost_usd": null,
+  "pair_index": 2,
+  "sandbox_provision_ok": true,
+  "sandbox_ref": "anon-pair_02_ord_2_baseline-no-agents-md",
+  "started_at": "2026-12-24T17:15:30Z",
+  "timeout_seconds": 120,
+  "trial_id": "pair_02_ord_2_baseline-no-agents-md"
+}

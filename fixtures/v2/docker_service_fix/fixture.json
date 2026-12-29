@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "v2/docker_service_fix",
+  "fixture_version": "1.0.0",
+  "title": "Docker-in-Firecracker container hardening, dynamic PORT binding, and live health probe",
+  "timeout_seconds": 240,
+  "baseline_profile": "pilot",
+  "agents_md_path": "AGENTS.md",
+  "public_check_argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"],
+  "deterministic_checks": [
+    {
+      "name": "public_unit_tests",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    },
+    {
+      "name": "docker_build_and_live_probe",
+      "argv": ["python3", "eval/check_all.py"]
+    }
+  ]
+}

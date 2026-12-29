@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "fixture_id": "v2/node_idempotent_queue",
+  "redistributable": true,
+  "license": "MIT",
+  "copyright_holder": "Execnox",
+  "origin": "Original benchmark task authored by Execnox for Execnox Lab Suite v2.",
+  "contains_third_party_code": false,
+  "contains_private_inputs": false,
+  "contains_credentials": false,
+  "cleared_for_public_release_by": "Execnox Engineering",
+  "cleared_at": "2026-12-29"
+}

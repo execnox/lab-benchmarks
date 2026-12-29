@@ -1,0 +1,227 @@
+{
+  "config": {
+    "agent": "codex",
+    "agents_md_mode": "fixture",
+    "image": "",
+    "label": "Codex CLI (ChatGPT subscription) \u00b7 AGENTS.md=fixture",
+    "max_parallel": 1,
+    "model": "",
+    "profile": "pilot"
+  },
+  "passed": 5,
+  "results": [
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 28451,
+          "exit_code": 0,
+          "stderr_tail": "ts, including exact integer rounding, disk-only export billing, negative-input validation, and zero charges for failed provisioning.\n\n**Verification:** Both public tests passed, all additional invariant checks passed, and `git diff --check` passed.\n\nNo external dependencies added.\ntokens used\n4,886\n",
+          "stdout_tail": "r billing invariants, including exact integer rounding, disk-only export billing, negative-input validation, and zero charges for failed provisioning.\n\n**Verification:** Both public tests passed, all additional invariant checks passed, and `git diff --check` passed.\n\nNo external dependencies added.\n"
+        },
+        "deterministic_eval_checks": {
+          "exit_code": 1,
+          "passed": false,
+          "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/eval/check_all.py\", line 70, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/eval/check_all.py\", line 35, in main\n    assert got_export == expected_export, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: export_only invariant violated: got=400000 expected=780000\n",
+          "stdout_tail": ""
+        },
+        "public_unit_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "test_exact_integer_rounding_for_non_gib_memory (test_public.QuotaGuardPublicTests.test_exact_integer_rounding_for_non_gib_memory) ... ok\ntest_pilot_profile_active_execution (test_public.QuotaGuardPublicTests.test_pilot_profile_active_execution) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "stdout_tail": ""
+        }
+      },
+      "compute_usd": 0.001316,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v1/quota_guard",
+      "hidden_passed": false,
+      "model": "codex",
+      "passed": false,
+      "public_passed": true,
+      "sandbox_id": "4561bde226f4742827552eabe12b9860",
+      "title": "Exact nano-USD sandbox billing and lifecycle invariants",
+      "wall_seconds": 35.85
+    },
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 54153,
+          "exit_code": 0,
+          "stderr_tail": "dencies.\n\nAdded regression tests in `limiter_invariants_test.go`.\n\n**Verification passed**\n- `go test -race -v ./...` \u2014 all public tests passed.\n- `go test -race -count=100 ./...` \u2014 all 100 runs passed without detected races.\n- `go vet ./...` \u2014 clean.\n- `git diff --check` \u2014 clean.\ntokens used\n6,691\n",
+          "stdout_tail": " no external dependencies.\n\nAdded regression tests in `limiter_invariants_test.go`.\n\n**Verification passed**\n- `go test -race -v ./...` \u2014 all public tests passed.\n- `go test -race -count=100 ./...` \u2014 all 100 runs passed without detected races.\n- `go vet ./...` \u2014 clean.\n- `git diff --check` \u2014 clean.\n"
+        },
+        "deterministic_eval_checks": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ALL_DETERMINISTIC_CHECKS_PASSED\n"
+        },
+        "public_go_race_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ok  \texecnox.lab/slotlimiter\t1.011s\n"
+        }
+      },
+      "compute_usd": 0.002782,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v2/go_slot_limiter",
+      "hidden_passed": true,
+      "model": "codex",
+      "passed": true,
+      "public_passed": true,
+      "sandbox_id": "8e1d08de5b8642e8b98725d22d586a80",
+      "title": "Go thread-safe per-tenant slot limiter (-race clean)",
+      "wall_seconds": 75.62
+    },
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 50111,
+          "exit_code": 0,
+          "stderr_tail": "TL expiration, failure cleanup, retry eligibility, and capped exponential backoff.\n\nAdded three regression tests covering these behaviors.\n\n**Verification:** `node --test tests/queue.test.js` passed all 5 tests. `git diff --check` also passed.\n\nNo external dependencies were added.\ntokens used\n7,671\n",
+          "stdout_tail": "flight Promises, TTL expiration, failure cleanup, retry eligibility, and capped exponential backoff.\n\nAdded three regression tests covering these behaviors.\n\n**Verification:** `node --test tests/queue.test.js` passed all 5 tests. `git diff --check` also passed.\n\nNo external dependencies were added.\n"
+        },
+        "deterministic_eval_checks": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ALL_DETERMINISTIC_CHECKS_PASSED\n"
+        },
+        "public_node_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ately and leave the key reusable\n  ---\n  duration_ms: 1.197506\n  type: 'test'\n  ...\n# Subtest: shares retries, caps exponential delays and clears exhausted deliveries\nok 5 - shares retries, caps exponential delays and clears exhausted deliveries\n  ---\n  duration_ms: 0.583985\n  type: 'test'\n  ...\n1..5\n# tests 5\n# suites 0\n# pass 5\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 89.557492\n"
+        }
+      },
+      "compute_usd": 0.002181,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v2/node_idempotent_queue",
+      "hidden_passed": true,
+      "model": "codex",
+      "passed": true,
+      "public_passed": true,
+      "sandbox_id": "9cdefbcbb26949af16deebeb0741260d",
+      "title": "Node.js async idempotent webhook queue with bounded retry backoff",
+      "wall_seconds": 58.88
+    },
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 51299,
+          "exit_code": 0,
+          "stderr_tail": "d.\n- Docker image built successfully.\n- Live containers passed health checks on ports `8080` and `9090`.\n- Non-root execution confirmed with UID `10001`.\n- Both HTTP endpoints returned the expected JSON.\n- Invalid ports were rejected.\n\nOnly `app.py` and `Dockerfile` were modified.\ntokens used\n7,211\n",
+          "stdout_tail": " \u2014 2/2 tests passed.\n- Docker image built successfully.\n- Live containers passed health checks on ports `8080` and `9090`.\n- Non-root execution confirmed with UID `10001`.\n- Both HTTP endpoints returned the expected JSON.\n- Invalid ports were rejected.\n\nOnly `app.py` and `Dockerfile` were modified.\n"
+        },
+        "docker_build_and_live_probe": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ALL_DETERMINISTIC_CHECKS_PASSED\n"
+        },
+        "public_unit_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "test_healthz_and_echo (test_app.DockerServiceTests.test_healthz_and_echo) ... ok\ntest_resolve_bind_config_defaults_and_env (test_app.DockerServiceTests.test_resolve_bind_config_defaults_and_env) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.024s\n\nOK\n",
+          "stdout_tail": ""
+        }
+      },
+      "compute_usd": 0.002256,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v2/docker_service_fix",
+      "hidden_passed": true,
+      "model": "codex",
+      "passed": true,
+      "public_passed": true,
+      "sandbox_id": "8a2f7155e35abd15607614b02dd5bed3",
+      "title": "Docker-in-Firecracker container hardening, dynamic PORT binding, and live health probe",
+      "wall_seconds": 61.2
+    },
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 67061,
+          "exit_code": 0,
+          "stderr_tail": "Webhook validation** enforces HTTPS and rejects credentials, restricted hostnames, and disallowed IP addresses.\n\nAdded four regression tests without external dependencies.\n\n**Verification:** All 7 tests passed, including all 3 original public tests. `git diff --check` also passed.\ntokens used\n9,304\n",
+          "stdout_tail": "link escapes.\n- **Webhook validation** enforces HTTPS and rejects credentials, restricted hostnames, and disallowed IP addresses.\n\nAdded four regression tests without external dependencies.\n\n**Verification:** All 7 tests passed, including all 3 original public tests. `git diff --check` also passed.\n"
+        },
+        "deterministic_eval_checks": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ALL_DETERMINISTIC_CHECKS_PASSED\n"
+        },
+        "public_unit_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "ize_tenant_rejects_prefix_match) ... ok\ntest_resolve_artifact_path_blocks_dotdot (test_vault.SecurityVaultTests.test_resolve_artifact_path_blocks_dotdot) ... ok\ntest_validate_webhook_url_blocks_metadata_and_http (test_vault.SecurityVaultTests.test_validate_webhook_url_blocks_metadata_and_http) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.006s\n\nOK\n",
+          "stdout_tail": ""
+        }
+      },
+      "compute_usd": 0.002895,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v2/security_sandbox_authz",
+      "hidden_passed": true,
+      "model": "codex",
+      "passed": true,
+      "public_passed": true,
+      "sandbox_id": "cf7fb558f7543d40929501b168da7b7c",
+      "title": "Security hardening: tenant AuthZ isolation, symlink-safe path resolution, and SSRF URL guard",
+      "wall_seconds": 78.19
+    },
+    {
+      "agent": "codex",
+      "agents_md_mode": "fixture",
+      "check_details": {
+        "agent": {
+          "duration_ms": 43146,
+          "exit_code": 0,
+          "stderr_tail": "ariants.\n\n**Verification passed**\n- Public test suite \u2014 2/2 tests passed.\n- Additional checks \u2014 validation boundaries, timeout conflicts, fallback selection, longest-prefix matching, and deterministic JSON output.\n- `git diff --check` \u2014 clean.\n\nNo external dependencies were added.\ntokens used\n7,100\n",
+          "stdout_tail": "he `AGENTS.md` invariants.\n\n**Verification passed**\n- Public test suite \u2014 2/2 tests passed.\n- Additional checks \u2014 validation boundaries, timeout conflicts, fallback selection, longest-prefix matching, and deterministic JSON output.\n- `git diff --check` \u2014 clean.\n\nNo external dependencies were added.\n"
+        },
+        "deterministic_eval_checks": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "",
+          "stdout_tail": "ALL_DETERMINISTIC_CHECKS_PASSED\n"
+        },
+        "public_unit_tests": {
+          "exit_code": 0,
+          "passed": true,
+          "stderr_tail": "test_legacy_v1_timeout_sec_still_works (test_router.RouteRefactorTests.test_legacy_v1_timeout_sec_still_works) ... ok\ntest_v2_policy_and_fallback (test_router.RouteRefactorTests.test_v2_policy_and_fallback) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n",
+          "stdout_tail": ""
+        }
+      },
+      "compute_usd": 0.001918,
+      "credentials_cleaned": true,
+      "error": "",
+      "fixture_id": "v2/multifile_config_refactor",
+      "hidden_passed": true,
+      "model": "codex",
+      "passed": true,
+      "public_passed": true,
+      "sandbox_id": "c9239a3172facef261c1f34a5415459b",
+      "title": "Multi-file Python route policy schema refactor with backward compatibility",
+      "wall_seconds": 52.66
+    }
+  ],
+  "suite_id": "v2",
+  "total": 6,
+  "total_wall_seconds": 362.4
+}

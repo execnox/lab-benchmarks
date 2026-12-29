@@ -1,0 +1,162 @@
+{
+  "baseline_config": {
+    "agent_name": "execnox-lab-harness",
+    "agent_version": "1.0.0",
+    "agents_md": {
+      "enabled": false,
+      "path": null,
+      "sha256": null
+    },
+    "config_id": "baseline-no-agents-md",
+    "custom_argv": null,
+    "harness_mode": "deterministic",
+    "label": "Baseline (AGENTS.md disabled)",
+    "mcp_servers": [],
+    "model_id": "execnox-deterministic-harness/v1",
+    "sampling": {
+      "max_tokens": 2048,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "skills": []
+  },
+  "baseline_config_sha256": "e357c151471cb00efb3e28fd88c3cde1d41ecbfe4d8ad08821983eea17533651",
+  "candidate_config": {
+    "agent_name": "execnox-lab-harness",
+    "agent_version": "1.0.0",
+    "agents_md": {
+      "enabled": true,
+      "path": "AGENTS.md",
+      "sha256": "ea2e63f42ec356f0d853d171c9debb1efefca19401b7b0f05237193b14e26453"
+    },
+    "config_id": "candidate-with-agents-md",
+    "custom_argv": null,
+    "harness_mode": "deterministic",
+    "label": "Candidate (AGENTS.md enabled)",
+    "mcp_servers": [],
+    "model_id": "execnox-deterministic-harness/v1",
+    "sampling": {
+      "max_tokens": 2048,
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": null
+    },
+    "skills": []
+  },
+  "candidate_config_sha256": "68d4c129b452fe669be36c256a6fb2f28e8614d2367bf6e6270aa1c8a11e997e",
+  "changed_dimensions": [
+    "agents_md"
+  ],
+  "compute": {
+    "base_image_build_id": "20261202-5d68cf7f7993-0",
+    "base_image_distro": "ubuntu-24.04",
+    "base_image_sha256": "c8cbc74438801a1e8b146e2885b66cbcf5c8c4848151c43745e02c90702b8398",
+    "compute_release": "v0.6.0",
+    "disk_gib": 16,
+    "firecracker_sha256": "b33f46cd6d88834cf6a4f8d184f08f219809c636236bffd286d233a60602a2ba",
+    "firecracker_version": "v1.18.0",
+    "mem_mib": 4096,
+    "platform_commit": "08ab2a21d0a82ecee566e5411f7ac494c9f7825871ed2977a239c1aa46855507",
+    "profile": "pilot",
+    "vcpu": 2,
+    "vmlinux_build_id": "20261202-5d68cf7f7993-0",
+    "vmlinux_sha256": "2e818477d7d6a7af007af7c3617c18da3ba23d146cfe08aee1c2ee604ec02aa7",
+    "vmlinux_version": "6.18.62+"
+  },
+  "fixture": {
+    "agents_md_path": "AGENTS.md",
+    "agents_md_sha256": "ea2e63f42ec356f0d853d171c9debb1efefca19401b7b0f05237193b14e26453",
+    "baseline_profile": "pilot",
+    "clearance": {
+      "cleared_at": "2026-12-24",
+      "cleared_for_public_release_by": "Execnox Engineering",
+      "contains_credentials": false,
+      "contains_private_inputs": false,
+      "contains_third_party_code": false,
+      "copyright_holder": "Execnox",
+      "fixture_id": "v1/quota_guard",
+      "license": "MIT",
+      "origin": "Original synthetic benchmark task authored by Execnox for Execnox Lab.",
+      "redistributable": true,
+      "schema_version": 1
+    },
+    "deterministic_checks": [
+      {
+        "argv": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "name": "public_unit_tests"
+      },
+      {
+        "argv": [
+          "python3",
+          "eval/check_all.py"
+        ],
+        "name": "deterministic_eval_checks"
+      }
+    ],
+    "file_hashes": {
+      "AGENTS.md": "ea2e63f42ec356f0d853d171c9debb1efefca19401b7b0f05237193b14e26453",
+      "CLEARANCE.json": "2778ec228e0d3b25d95183562e42dcea4e74eae681429e0b09950f1cc6c1efc2",
+      "LICENSE": "56871c20ba01d9aeaafd55713a9b7c8e93c91a964fd3dac02dc75bf96443f445",
+      "TASK.md": "15c2ea80cf28a758cf3b591d9824830425a5427fc5cfb971edc7f5dc7ec2ad91",
+      "eval/check_all.py": "ddf34d97b71ac5e48027fbf2e1d820a6006bb2e05c61239f46b8d83b4f596c11",
+      "fixture.json": "541a1a8c857cf22d6442090561fa608e81adc6ba3be452999a2886e3c220ce88",
+      "src/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "src/quota_guard.py": "6d612cd2dd9040b8c8dd5ad5abdad466ccb16410af73e0cda916678deb2b598f",
+      "tests/test_public.py": "165b7302352ca4d004694df7acfdafb2a1e889440f9e13a8e75f4eb9e52aa8ac"
+    },
+    "fixture_id": "v1/quota_guard",
+    "fixture_tree_sha256": "504a42e6a61122d156d0ab51fa622629c95a04c0014f5ed448995660ac6f3099",
+    "fixture_version": "1.0.0",
+    "input_revision": "08ab2a21d0a82ecee566e5411f7ac494c9f7825871ed2977a239c1aa46855507",
+    "public_check_argv": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "timeout_seconds": 120,
+    "title": "Exact nano-USD sandbox billing and lifecycle invariants"
+  },
+  "pair_count": 3,
+  "pairing_schedule": "alternating_ab_ba",
+  "public_release": {
+    "fixture_bundled": true,
+    "sandbox_ids_anonymized": true,
+    "scrubbed": true
+  },
+  "run_finished_at": "2026-12-24T17:15:40Z",
+  "run_started_at": "2026-12-24T17:15:21Z",
+  "schema_version": 1,
+  "scoring_rule": {
+    "failure_categories": [
+      "pass",
+      "check_failed",
+      "timeout",
+      "sandbox_error",
+      "harness_error",
+      "budget_exceeded"
+    ],
+    "missing_cost_rule": "Compute cost (from /v1/sandboxes/{id}/usage) and inference cost (from model provider billing, if applicable) are tracked separately. Missing costs are represented explicitly as null (never coerced to 0.0). If any trial has inference_cost_usd=null, aggregate inference_cost_usd and total_cost_usd report null alongside missing_inference_cost_trials.",
+    "scoring_version": "v1",
+    "success_rule": "A trial passes if and only if sandbox provisioning succeeds, the agent step completes without harness/sandbox/budget errors, elapsed_seconds <= timeout_seconds, no command times out, and every pinned deterministic check exits with code 0.",
+    "timeout_rule": "Any trial whose agent command or deterministic check exceeds timeout_seconds or reports timed_out=true is classified as failure_category='timeout' (passed=false). Elapsed time and incurred Compute cost are retained in the trial record."
+  },
+  "sources_of_variation": [
+    "Firecracker microVM boot and rootfs copy-on-write timing jitter on the KVM host.",
+    "Host CPU scheduling and page-cache warmth across sequential sandbox lifecycles.",
+    "Wall-clock HTTP/SSH-tunnel round-trip latency during file upload and command polling.",
+    "When replacing the deterministic baseline harness with a live LLM model, stochastic token sampling and upstream provider latency add further variance."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "suite_id": "v2",
+  "title": "Execnox Lab Multi-Stack Benchmark Suite v2",
+  "description": "6 isolated real-world engineering tasks across Python, Go (-race), Node.js, Docker-in-Firecracker, Security/AuthZ, and Multi-File Refactoring with tamper-proof hidden evaluation checks.",
+  "fixtures": [
+    "v1/quota_guard",
+    "v2/go_slot_limiter",
+    "v2/node_idempotent_queue",
+    "v2/docker_service_fix",
+    "v2/security_sandbox_authz",
+    "v2/multifile_config_refactor"
+  ]
+}

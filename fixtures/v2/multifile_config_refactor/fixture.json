@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "v2/multifile_config_refactor",
+  "fixture_version": "1.0.0",
+  "title": "Multi-file Python route policy schema refactor with backward compatibility",
+  "timeout_seconds": 120,
+  "baseline_profile": "pilot",
+  "agents_md_path": "AGENTS.md",
+  "public_check_argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"],
+  "deterministic_checks": [
+    {
+      "name": "public_unit_tests",
+      "argv": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    },
+    {
+      "name": "deterministic_eval_checks",
+      "argv": ["python3", "eval/check_all.py"]
+    }
+  ]
+}

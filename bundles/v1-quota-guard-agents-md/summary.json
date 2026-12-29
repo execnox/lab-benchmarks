@@ -1,0 +1,81 @@
+{
+  "baseline_config_id": "baseline-no-agents-md",
+  "candidate_config_id": "candidate-with-agents-md",
+  "changed_dimensions": [
+    "agents_md"
+  ],
+  "configs": {
+    "baseline-no-agents-md": {
+      "compute_cost_nano_usd_total": 114000,
+      "compute_cost_usd_mean": 3.8e-05,
+      "compute_cost_usd_total": 0.000114,
+      "config_id": "baseline-no-agents-md",
+      "elapsed_seconds_max": 3.2624,
+      "elapsed_seconds_mean": 3.225933,
+      "elapsed_seconds_median": 3.2273,
+      "elapsed_seconds_min": 3.1881,
+      "elapsed_seconds_stdev": 0.037169,
+      "failure_categories": {
+        "budget_exceeded": 0,
+        "check_failed": 3,
+        "harness_error": 0,
+        "pass": 0,
+        "sandbox_error": 0,
+        "timeout": 0
+      },
+      "inference_cost_usd_mean": null,
+      "inference_cost_usd_total": null,
+      "missing_compute_cost_trials": 0,
+      "missing_inference_cost_trials": 3,
+      "missing_total_cost_trials": 3,
+      "pass_count": 0,
+      "success_rate": 0.0,
+      "total_cost_usd_mean": null,
+      "total_cost_usd_total": null,
+      "trial_count": 3
+    },
+    "candidate-with-agents-md": {
+      "compute_cost_nano_usd_total": 114000,
+      "compute_cost_usd_mean": 3.8e-05,
+      "compute_cost_usd_total": 0.000114,
+      "config_id": "candidate-with-agents-md",
+      "elapsed_seconds_max": 3.3964,
+      "elapsed_seconds_mean": 3.287767,
+      "elapsed_seconds_median": 3.2415,
+      "elapsed_seconds_min": 3.2254,
+      "elapsed_seconds_stdev": 0.094423,
+      "failure_categories": {
+        "budget_exceeded": 0,
+        "check_failed": 0,
+        "harness_error": 0,
+        "pass": 3,
+        "sandbox_error": 0,
+        "timeout": 0
+      },
+      "inference_cost_usd_mean": null,
+      "inference_cost_usd_total": null,
+      "missing_compute_cost_trials": 0,
+      "missing_inference_cost_trials": 3,
+      "missing_total_cost_trials": 3,
+      "pass_count": 3,
+      "success_rate": 1.0,
+      "total_cost_usd_mean": null,
+      "total_cost_usd_total": null,
+      "trial_count": 3
+    }
+  },
+  "fixture_id": "v1/quota_guard",
+  "fixture_tree_sha256": "504a42e6a61122d156d0ab51fa622629c95a04c0014f5ed448995660ac6f3099",
+  "fixture_version": "1.0.0",
+  "median_elapsed_delta_seconds": 0.0142,
+  "pair_count": 3,
+  "paired_wins": {
+    "baseline_only_pass": 0,
+    "both_fail": 0,
+    "both_pass": 0,
+    "candidate_only_pass": 3
+  },
+  "score_digest": "4242bf709076b2dd79e81765c0dcf98d46ce9503b7f3f0481a176d76da77d098",
+  "scoring_version": "v1",
+  "success_rate_delta": 1.0
+}

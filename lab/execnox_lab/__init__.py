@@ -1,0 +1,76 @@
+"""Execnox Lab: versioned benchmarks, paired Compute trials, deterministic scoring, and public bundle publishing."""
+
+from .publish import (
+    BundleVerificationResult,
+    PublicReleaseError,
+    prepare_public_bundle,
+    scan_text_for_leaks,
+    verify_public_bundle,
+)
+from .runner import LabRunner, default_paired_configs
+from .scoring import (
+    FAILURE_CATEGORIES,
+    SCORING_RULE_V1,
+    ComparisonSummary,
+    ConfigSummary,
+    TrialRecord,
+    classify_trial,
+    score_bundle,
+    score_trials,
+)
+from .spec import (
+    AgentsMDConfig,
+    BenchmarkFixture,
+    ComputePin,
+    ConfigurationSpec,
+    MCPServerConfig,
+    SamplingConfig,
+    SkillConfig,
+    compute_directory_tree_sha256,
+    load_compute_pin,
+    load_fixture,
+    validate_paired_configs,
+)
+from .suite import (
+    SuiteDefinition,
+    SuiteRunConfig,
+    TaskSuiteResult,
+    load_suite,
+    render_scorecard_markdown,
+    run_suite,
+)
+
+__all__ = [
+    "AgentsMDConfig",
+    "BenchmarkFixture",
+    "BundleVerificationResult",
+    "ComparisonSummary",
+    "ComputePin",
+    "ConfigSummary",
+    "ConfigurationSpec",
+    "FAILURE_CATEGORIES",
+    "LabRunner",
+    "MCPServerConfig",
+    "PublicReleaseError",
+    "SCORING_RULE_V1",
+    "SamplingConfig",
+    "SkillConfig",
+    "SuiteDefinition",
+    "SuiteRunConfig",
+    "TaskSuiteResult",
+    "TrialRecord",
+    "classify_trial",
+    "compute_directory_tree_sha256",
+    "default_paired_configs",
+    "load_compute_pin",
+    "load_fixture",
+    "load_suite",
+    "prepare_public_bundle",
+    "render_scorecard_markdown",
+    "run_suite",
+    "scan_text_for_leaks",
+    "score_bundle",
+    "score_trials",
+    "validate_paired_configs",
+    "verify_public_bundle",
+]

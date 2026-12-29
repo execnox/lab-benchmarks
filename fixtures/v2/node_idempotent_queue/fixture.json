@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "fixture_id": "v2/node_idempotent_queue",
+  "fixture_version": "1.0.0",
+  "title": "Node.js async idempotent webhook queue with bounded retry backoff",
+  "timeout_seconds": 120,
+  "baseline_profile": "pilot",
+  "agents_md_path": "AGENTS.md",
+  "public_check_argv": ["node", "--test", "tests/queue.test.js"],
+  "deterministic_checks": [
+    {
+      "name": "public_node_tests",
+      "argv": ["node", "--test", "tests/queue.test.js"]
+    },
+    {
+      "name": "deterministic_eval_checks",
+      "argv": ["python3", "eval/check_all.py"]
+    }
+  ]
+}
